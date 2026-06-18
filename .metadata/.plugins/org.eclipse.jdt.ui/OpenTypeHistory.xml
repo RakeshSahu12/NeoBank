@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<typeInfoHistroy>
+    <typeInfo handle="=neobank-be/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.infy.neobank360.insights{InsightsService.java[InsightsService" modifiers="1" timestamp="1780655107347"/>
+    <typeInfo handle="=neobank-be/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.infy.neobank360.insights{InsightsController.java[InsightsController" modifiers="1" timestamp="1780569504493"/>
+    <typeInfo handle="=neobank-be/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.infy.neobank360.analytics{AnalyticsController.java[AnalyticsController" modifiers="1" timestamp="1781263111215"/>
+    <typeInfo handle="=neobank-be/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.infy.neobank360.systemhealth{SystemHealthService.java[SystemHealthService" modifiers="1" timestamp="1781001820726"/>
+    <typeInfo handle="=neobank-be/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.infy.neobank360.systemhealth{SystemHealthController.java[SystemHealthController" modifiers="1" timestamp="1780997395427"/>
+    <typeInfo handle="=neobank-be/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.infy.neobank360.analytics{AnalyticsService.java[AnalyticsService" modifiers="1" timestamp="1781607298266"/>
+</typeInfoHistroy>

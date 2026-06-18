@@ -1,0 +1,37 @@
+package com.infy.neobank360.analytics;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import com.infy.neobank360.user.User;
+import com.infy.neobank360.transaction.Transaction;
+
+@Repository
+public interface AnalyticsRepository extends JpaRepository<User, Long> {
+
+    // ✅ TOTAL USERS
+    @Query("SELECT COUNT(u) FROM User u")
+    long getTotalUsers();
+
+    // ✅ ACTIVE USERS
+    @Query("SELECT COUNT(u) FROM User u WHERE u.isActive = true")
+    long getActiveUsers();
+
+    // ✅ TOTAL ACCOUNTS
+    @Query("SELECT COUNT(a) FROM Account a")
+    long getTotalAccounts();
+
+    // ✅ TOTAL TRANSACTIONS
+    @Query("SELECT COUNT(t) FROM Transaction t")
+    long getTotalTransactions();
+
+    // ✅ TOTAL TRANSACTION AMOUNT
+    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t")
+    double getTotalTransactionAmount();
+    
+    @Query("SELECT t FROM Transaction t ORDER BY t.createdAt DESC")
+    List<Transaction> getAllTransactions();
+}

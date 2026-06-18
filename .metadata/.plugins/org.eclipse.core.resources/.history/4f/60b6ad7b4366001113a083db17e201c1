@@ -1,0 +1,5 @@
+package com.infy.neobank360.analytics;
+
+public class TransactionAnalyticsDTO {
+
+}

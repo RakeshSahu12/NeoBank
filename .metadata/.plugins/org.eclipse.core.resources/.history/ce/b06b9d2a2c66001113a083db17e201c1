@@ -1,0 +1,5 @@
+package com.infy.neobank360.logging;
+
+public class SystemAuditLogRepository {
+
+}

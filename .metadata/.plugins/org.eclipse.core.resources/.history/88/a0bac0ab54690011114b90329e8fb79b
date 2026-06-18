@@ -1,0 +1,106 @@
+package com.infy.neobank360.analytics;
+
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class AnalyticsService 
+{
+    @Autowired
+    private AnalyticsRepository repo;
+
+    public AdminAnalyticsDTO getAnalytics() 
+    {
+
+        AdminAnalyticsDTO dto = new AdminAnalyticsDTO();
+
+        dto.setTotalUsers(repo.getTotalUsers());
+        dto.setActiveUsers(repo.getActiveUsers());
+        dto.setTotalAccounts(repo.getTotalAccounts());
+        dto.setTotalTransactions(repo.getTotalTransactions());
+        dto.setTotalTransactionAmount(repo.getTotalTransactionAmount());
+        dto.setTransactions(repo.getAllTransactions());
+
+        return dto;
+    }
+    
+    private java.time.LocalDateTime getStartDate(String timeframe) 
+    {
+
+        switch (timeframe) {
+            case "7d":
+                return java.time.LocalDateTime.now().minusDays(7);
+            case "30d":
+                return java.time.LocalDateTime.now().minusDays(30);
+            case "YTD":
+                return java.time.LocalDateTime.now().withDayOfYear(1);
+            default:
+                return java.time.LocalDateTime.now().minusDays(7);
+        }
+    }
+    
+    public TransactionAnalyticsDTO getTransactionAnalytics(String timeframe) 
+    {
+        java.time.LocalDateTime startDate = getStartDate(timeframe);
+
+        var records = repo.getDailyTransactionStats(startDate);
+
+        java.util.List<Double> inflow = new java.util.ArrayList<>();
+        java.util.List<Double> outflow = new java.util.ArrayList<>();
+
+        double totalInflow = 0;
+        double totalOutflow = 0;
+        int totalCount = 0;
+
+        for (Object[] row : records) 
+        {
+
+            double credit = ((Number) row[1]).doubleValue();
+            double debit = ((Number) row[2]).doubleValue();
+
+            inflow.add(credit);
+            outflow.add(debit);
+
+            totalInflow += credit;
+            totalOutflow += debit;
+            totalCount++;
+        }
+
+        TransactionAnalyticsDTO dto = new TransactionAnalyticsDTO();
+        dto.setDailyInflow(inflow);
+        dto.setDailyOutflow(outflow);
+        dto.setTotalInflow(totalInflow);
+        dto.setTotalOutflow(totalOutflow);
+
+        dto.setAverageTicketSize(
+            totalCount == 0 ? 0 : (totalInflow + totalOutflow) / totalCount
+        );
+
+        return dto;
+    }
+    
+    public LoanAnalyticsDTO getLoanAnalytics(String timeframe) 
+    {
+
+        var distributionData = repo.getLoanDistribution();
+
+        java.util.Map<String, Long> distribution = new java.util.HashMap<>();
+
+        for (Object[] row : distributionData) {
+            distribution.put(row[0].toString(), ((Number) row[1]).longValue());
+        }
+
+        long npaCount = repo.getNpaCount();
+        long total = repo.getTotalLoans();
+
+        LoanAnalyticsDTO dto = new LoanAnalyticsDTO();
+        dto.setLoanDistribution(distribution);
+        dto.setNpaCount(npaCount);
+        dto.setNpaRatio(total == 0 ? 0 : (double) npaCount / total);
+
+        return dto;
+    }
+    
+    
+}
